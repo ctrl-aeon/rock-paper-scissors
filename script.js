@@ -25,4 +25,14 @@ function getComputerChoice() {
     }
 }
 
-console.log(getComputerChoice())
+function getPlayerChoice() {
+    let playerChoice = prompt("Enter \'1\' for rock, \'2\' for paper and \'3\' for scissors");
+    if (playerChoice == 1) {
+        return 'rock';
+    } else if (playerChoice == 2) {
+        return 'paper';
+    } else {
+        return 'scissors';
+}
+}
+
