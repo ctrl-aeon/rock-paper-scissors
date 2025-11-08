@@ -26,13 +26,45 @@ function getComputerChoice() {
 }
 
 function getPlayerChoice() {
-    let playerChoice = prompt("Enter \'1\' for rock, \'2\' for paper and \'3\' for scissors");
-    if (playerChoice == 1) {
+    let choice = prompt("Enter \'r\' for rock, \'p\' for paper and \'s\' for scissors");
+    choice = choice.toLowerCase();
+    if (choice == 'r') {
         return 'rock';
-    } else if (playerChoice == 2) {
+    } else if (choice == 'p') {
         return 'paper';
     } else {
         return 'scissors';
-}
+    }
 }
 
+function playRound(playerChoice, computerChoice) {
+    if (playerChoice == 'rock' && computerChoice == 'paper') {
+        console.log(' You lose! Paper beats Rock');
+        return 'computer';
+    } else if (playerChoice == 'rock' && computerChoice == 'scissors') {
+        console.log('You win! Rock beats Scissors.');
+        return 'player';
+    } else if (playerChoice == 'paper' && computerChoice == 'rock') {
+        console.log('You Win! Paper beats Rock');
+        return 'player';
+    } else if (playerChoice == 'paper' && computerChoice == 'scissors') {
+        console.log('You lose! Scissors beats Paper');
+        return 'computer';
+    } else if (playerChoice == 'scissors' && computerChoice == 'rock') {
+        console.log('You lose! Rock beats Scissors.');
+        return 'computer';
+    } else if (playerChoice == 'scissors' && computerChoice == 'paper') {
+        console.log('You win! Scissors beats Paper.');
+        return 'player';
+    } else {
+        console.log('It\'s a draw!');
+        return 'draw';
+    }
+}
+
+
+const playerSelection = getPlayerChoice();
+const computerSelection = getComputerChoice();
+console.log(`You: ${playerSelection}\n Computer: ${computerSelection}`);
+
+playRound(playerSelection, computerSelection);
