@@ -37,6 +37,8 @@ function getPlayerChoice() {
     }
 }
 
+let playerScore = 0, computerScore = 0;
+
 function playRound(playerChoice, computerChoice) {
     if (playerChoice == 'rock' && computerChoice == 'paper') {
         console.log(' You lose! Paper beats Rock');
@@ -62,9 +64,21 @@ function playRound(playerChoice, computerChoice) {
     }
 }
 
+function playGame() {
+    for (let round = 1; round < 6; round++) {
+        let playerSelection = getPlayerChoice();
+        let computerSelection = getComputerChoice();
+        console.log(`You: ${playerSelection}\nComputer: ${computerSelection}`);
+        
+        let winner = playRound(playerSelection, computerSelection);
+        if (winner == 'player') {
+            playerScore += 1;
+        } else if (winner == 'computer') {
+            computerScore += 1;
+        }
 
-const playerSelection = getPlayerChoice();
-const computerSelection = getComputerChoice();
-console.log(`You: ${playerSelection}\n Computer: ${computerSelection}`);
+        console.log(`Score after round ${round}: Player ${playerScore}, Computer ${computerScore}`);
+    }
+}
 
-playRound(playerSelection, computerSelection);
+playGame();
