@@ -64,21 +64,23 @@ function playRound(playerChoice, computerChoice) {
     }
 }
 
-function playGame() {
-    for (let round = 1; round < 6; round++) {
-        let playerSelection = getPlayerChoice();
-        let computerSelection = getComputerChoice();
-        console.log(`You: ${playerSelection}\nComputer: ${computerSelection}`);
+
+
+// function playGame() {
+//     for (let round = 1; round < 6; round++) {
+//         let playerSelection = getPlayerChoice();
+//         let computerSelection = getComputerChoice();
+//         console.log(`You: ${playerSelection}\nComputer: ${computerSelection}`);
         
-        let winner = playRound(playerSelection, computerSelection);
-        if (winner == 'player') {
-            playerScore += 1;
-        } else if (winner == 'computer') {
-            computerScore += 1;
-        }
+//         let winner = playRound(playerSelection, computerSelection);
+//         if (winner == 'player') {
+//             playerScore += 1;
+//         } else if (winner == 'computer') {
+//             computerScore += 1;
+//         }
 
-        console.log(`Score after round ${round}: Player ${playerScore}, Computer ${computerScore}`);
-    }
-}
+//         console.log(`Score after round ${round}: Player ${playerScore}, Computer ${computerScore}`);
+//     }
+// }
 
-playGame();
+// playGame();
