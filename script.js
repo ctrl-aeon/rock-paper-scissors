@@ -25,41 +25,41 @@ function getComputerChoice() {
     }
 }
 
-function getPlayerChoice() {
-    let choice = prompt("Enter \'r\' for rock, \'p\' for paper and \'s\' for scissors");
-    choice = choice.toLowerCase();
-    if (choice == 'r') {
-        return 'rock';
-    } else if (choice == 'p') {
-        return 'paper';
-    } else {
-        return 'scissors';
-    }
-}
+// function getPlayerChoice() {
+//     let choice = prompt("Enter \'r\' for rock, \'p\' for paper and \'s\' for scissors");
+//     choice = choice.toLowerCase();
+//     if (choice == 'r') {
+//         return 'rock';
+//     } else if (choice == 'p') {
+//         return 'paper';
+//     } else {
+//         return 'scissors';
+//     }
+// }
 
 let playerScore = 0, computerScore = 0;
 
 function playRound(playerChoice, computerChoice) {
     if (playerChoice == 'rock' && computerChoice == 'paper') {
-        console.log(' You lose! Paper beats Rock');
+        winDrawLose('You lose! Paper beats Rock');
         return 'computer';
     } else if (playerChoice == 'rock' && computerChoice == 'scissors') {
-        console.log('You win! Rock beats Scissors.');
+        winDrawLose('You win! Rock beats Scissors.');
         return 'player';
     } else if (playerChoice == 'paper' && computerChoice == 'rock') {
-        console.log('You Win! Paper beats Rock');
+        winDrawLose('You Win! Paper beats Rock');
         return 'player';
     } else if (playerChoice == 'paper' && computerChoice == 'scissors') {
-        console.log('You lose! Scissors beats Paper');
+        winDrawLose('You lose! Scissors beats Paper');
         return 'computer';
     } else if (playerChoice == 'scissors' && computerChoice == 'rock') {
-        console.log('You lose! Rock beats Scissors.');
+        winDrawLose('You lose! Rock beats Scissors.');
         return 'computer';
     } else if (playerChoice == 'scissors' && computerChoice == 'paper') {
-        console.log('You win! Scissors beats Paper.');
+        winDrawLose('You win! Scissors beats Paper.');
         return 'player';
     } else {
-        console.log('It\'s a draw!');
+        winDrawLose('It\'s a draw!');
         return 'draw';
     }
 }
@@ -70,16 +70,30 @@ let scissors = document.querySelector('.scissors');
 
 function handleClick(playerChoice) {
     const computerChoice = getComputerChoice();
-    console.log(`You: ${playerChoice}\nComputer: ${computerChoice}`)
+    appendResult(`You: ${playerChoice}\nComputer: ${computerChoice}`)
     const winner = playRound(playerChoice, computerChoice);
     if (winner === 'player') playerScore++;
     else if (winner === 'computer') computerScore++;
-    console.log(`Score: Player ${playerScore}, Computer ${computerScore}`);
+    appendResult(`Score: Player ${playerScore}, Computer ${computerScore}`);
 }
 
 rock.addEventListener('click', () => handleClick('rock'));
 paper.addEventListener('click', () => handleClick('paper'));
 scissors.addEventListener('click', () => handleClick('scissors'));
+
+let resultsDiv = document.querySelector('#results');
+let score = document.createElement('p');
+let win = document.createElement('p');
+
+function winDrawLose(message1) {
+    win.textContent = message1;
+    resultsDiv.appendChild(win);
+}
+
+function appendResult(message2) {
+    score.textContent = message2;
+    resultsDiv.appendChild(score);
+}
 
 // function playGame() {
 //     for (let round = 1; round < 6; round++) {
