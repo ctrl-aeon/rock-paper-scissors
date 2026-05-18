@@ -64,7 +64,22 @@ function playRound(playerChoice, computerChoice) {
     }
 }
 
+let rock = document.querySelector('.rock');
+let paper = document.querySelector('.paper');
+let scissors = document.querySelector('.scissors');
 
+function handleClick(playerChoice) {
+    const computerChoice = getComputerChoice();
+    console.log(`You: ${playerChoice}\nComputer: ${computerChoice}`)
+    const winner = playRound(playerChoice, computerChoice);
+    if (winner === 'player') playerScore++;
+    else if (winner === 'computer') computerScore++;
+    console.log(`Score: Player ${playerScore}, Computer ${computerScore}`);
+}
+
+rock.addEventListener('click', () => handleClick('rock'));
+paper.addEventListener('click', () => handleClick('paper'));
+scissors.addEventListener('click', () => handleClick('scissors'));
 
 // function playGame() {
 //     for (let round = 1; round < 6; round++) {
