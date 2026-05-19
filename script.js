@@ -75,6 +75,15 @@ function handleClick(playerChoice) {
     if (winner === 'player') playerScore++;
     else if (winner === 'computer') computerScore++;
     appendResult(`Score: Player ${playerScore}, Computer ${computerScore}`);
+
+    if (playerScore === 5) declareWinner('Congratulations! You have won the round');
+    else if (computerScore === 5) declareWinner('Commiseration! You have lost the round');
+
+//     if (playerScore === 5) {
+//         winner.textContent = 'Congratulations! You have won the round';
+//     } else if (computerScore === 5) {
+//         winner.textContent = 'Commiseration! You have lost the round';
+// }
 }
 
 rock.addEventListener('click', () => handleClick('rock'));
@@ -93,6 +102,16 @@ function winDrawLose(message1) {
 function appendResult(message2) {
     score.textContent = message2;
     resultsDiv.appendChild(score);
+}
+
+let winner = document.createElement('p');
+
+function declareWinner(text) {
+    winner.textContent = text;
+    resultsDiv.appendChild(winner);
+    rock.disabled = true;
+    paper.disabled = true;
+    scissors.disabled = true;
 }
 
 // function playGame() {
