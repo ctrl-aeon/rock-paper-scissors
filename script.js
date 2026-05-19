@@ -1,19 +1,3 @@
-// function getComputerChoice(min, max) {
-//     const minCeiled = Math.ceil(min);
-//     const maxFloored = Math.floor(max);
-//     let choiceAsDigit = Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled);
-
-//     if (choiceAsDigit == 1) {
-//         return "rock";
-//     } else if (choiceAsDigit == 2) {
-//         return "paper";
-//     } else {
-//         return "scissors"
-//     }
-// }
-
-// the function above was way overengineered for this. i was just tinkering around with the docs and stumbled on that way of randomizing integers
-
 function getComputerChoice() {
     let randomNumber = Math.floor(Math.random() * 3)
     if (randomNumber == 0) {
@@ -25,17 +9,6 @@ function getComputerChoice() {
     }
 }
 
-// function getPlayerChoice() {
-//     let choice = prompt("Enter \'r\' for rock, \'p\' for paper and \'s\' for scissors");
-//     choice = choice.toLowerCase();
-//     if (choice == 'r') {
-//         return 'rock';
-//     } else if (choice == 'p') {
-//         return 'paper';
-//     } else {
-//         return 'scissors';
-//     }
-// }
 
 let playerScore = 0, computerScore = 0;
 
@@ -79,11 +52,6 @@ function handleClick(playerChoice) {
     if (playerScore === 5) declareWinner('Congratulations! You have won the round');
     else if (computerScore === 5) declareWinner('Commiseration! You have lost the round');
 
-//     if (playerScore === 5) {
-//         winner.textContent = 'Congratulations! You have won the round';
-//     } else if (computerScore === 5) {
-//         winner.textContent = 'Commiseration! You have lost the round';
-// }
 }
 
 rock.addEventListener('click', () => handleClick('rock'));
@@ -113,22 +81,3 @@ function declareWinner(text) {
     paper.disabled = true;
     scissors.disabled = true;
 }
-
-// function playGame() {
-//     for (let round = 1; round < 6; round++) {
-//         let playerSelection = getPlayerChoice();
-//         let computerSelection = getComputerChoice();
-//         console.log(`You: ${playerSelection}\nComputer: ${computerSelection}`);
-        
-//         let winner = playRound(playerSelection, computerSelection);
-//         if (winner == 'player') {
-//             playerScore += 1;
-//         } else if (winner == 'computer') {
-//             computerScore += 1;
-//         }
-
-//         console.log(`Score after round ${round}: Player ${playerScore}, Computer ${computerScore}`);
-//     }
-// }
-
-// playGame();
